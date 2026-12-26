@@ -1,0 +1,11 @@
+# O repositório é público: só entram os arquivos do app.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/app.webmanifest
+!/sw.js
+!/icones/
+!/comum/
+!/jogos/
+.DS_Store
