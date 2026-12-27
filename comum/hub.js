@@ -1,5 +1,5 @@
 // Tela inicial. Jogo novo: crie jogos/<nome>/jogo.js com as mesmas funções do Perfil, ponha em JOGOS e desenhe o cartão.
-const JOGOS = { ia: ImagemAcao, pf: Perfil, np: NaoPode, sf: SegueOFluxo, cn: Codenames };
+const JOGOS = { ia: ImagemAcao, pf: Perfil, np: NaoPode, sf: SegueOFluxo, cn: Codenames, st: Sintonia };
 const ir = (k) => { Base.gravar("aberto", k); JOGOS[k].abrir(); };
 const Hub = {
   abrir() {
@@ -87,8 +87,20 @@ const Hub = {
     </svg>
     <div><span><h2>Codenames</h2><span>${Codenames.sobra()} palavras inéditas</span></span><b>${Codenames.emAndamento() ? "Continuar" : "Jogar"}</b></div>
   </button>
+  <button class="jogo sinto" data-a="st" aria-label="Jogar Sintonia">
+    <svg viewBox="0 0 600 380" aria-hidden="true">
+      <rect width="600" height="380" fill="#c22a72"/>
+      <path d="M0 250Q150 190 300 250T600 240V380H0z" fill="#931b53"/>
+      <g fill="#fff"><circle cx="300" cy="300" r="236"/><circle cx="64.0" cy="300.0" r="16"/><circle cx="66.4" cy="266.4" r="16"/><circle cx="73.6" cy="233.5" r="16"/><circle cx="85.3" cy="202.0" r="16"/><circle cx="101.5" cy="172.4" r="16"/><circle cx="121.6" cy="145.5" r="16"/><circle cx="145.5" cy="121.6" r="16"/><circle cx="172.4" cy="101.5" r="16"/><circle cx="202.0" cy="85.3" r="16"/><circle cx="233.5" cy="73.6" r="16"/><circle cx="266.4" cy="66.4" r="16"/><circle cx="300.0" cy="64.0" r="16"/><circle cx="333.6" cy="66.4" r="16"/><circle cx="366.5" cy="73.6" r="16"/><circle cx="398.0" cy="85.3" r="16"/><circle cx="427.6" cy="101.5" r="16"/><circle cx="454.5" cy="121.6" r="16"/><circle cx="478.4" cy="145.5" r="16"/><circle cx="498.5" cy="172.4" r="16"/><circle cx="514.7" cy="202.0" r="16"/><circle cx="526.4" cy="233.5" r="16"/><circle cx="533.6" cy="266.4" r="16"/><circle cx="536.0" cy="300.0" r="16"/></g><circle cx="300" cy="300" r="226" fill="#1f1a2e"/>
+      <path d="M94 300A206 206 0 0 1 506 300z" fill="#fff6e0"/><path d="M300 300L328.7 96.0A206 206 0 0 1 367.1 105.2z" fill="#ffc629"/><path d="M300 300L367.1 105.2A206 206 0 0 1 403.0 121.6z" fill="#ff8a3d"/><path d="M300 300L403.0 121.6A206 206 0 0 1 435.1 144.5z" fill="#1f5fd0"/><path d="M300 300L435.1 144.5A206 206 0 0 1 462.3 173.2z" fill="#ff8a3d"/><path d="M300 300L462.3 173.2A206 206 0 0 1 483.5 206.5z" fill="#ffc629"/>
+      <path d="M300 300L94 300A206 206 0 0 1 203.3 118.1z" fill="#58c9ad"/>
+      <path d="M291 300L297 112q3-7 6 0L309 300z" fill="#e23d28" stroke="#fff" stroke-width="3" transform="rotate(26 300 300)"/>
+      <circle cx="300" cy="308" r="42" fill="#8f1f12"/><circle cx="300" cy="300" r="42" fill="#e23d28"/><circle cx="300" cy="300" r="27" fill="none" stroke="#ff8a78" stroke-width="4"/>
+    </svg>
+    <div><span><h2>Sintonia</h2><span>${Sintonia.sobra()} cartas inéditas</span></span><b>${Sintonia.emAndamento() ? "Continuar" : "Jogar"}</b></div>
+  </button>
 </main>`,
-      acoes: { ia: () => ir("ia"), pf: () => ir("pf"), np: () => ir("np"), sf: () => ir("sf"), cn: () => ir("cn"), instalar: Instalar.pedir },
+      acoes: { ia: () => ir("ia"), pf: () => ir("pf"), np: () => ir("np"), sf: () => ir("sf"), cn: () => ir("cn"), st: () => ir("st"), instalar: Instalar.pedir },
     });
   },
 };
