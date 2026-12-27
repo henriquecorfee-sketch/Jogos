@@ -1,5 +1,5 @@
 // Tela inicial. Jogo novo: crie jogos/<nome>/jogo.js com as mesmas funções do Perfil, ponha em JOGOS e desenhe o cartão.
-const JOGOS = { ia: ImagemAcao, pf: Perfil, np: NaoPode, sf: SegueOFluxo, cn: Codenames, st: Sintonia };
+const JOGOS = { ia: ImagemAcao, pf: Perfil, np: NaoPode, sf: SegueOFluxo, cn: Codenames, st: Sintonia, et: ETop };
 const ir = (k) => { Base.gravar("aberto", k); JOGOS[k].abrir(); };
 const Hub = {
   abrir() {
@@ -99,8 +99,20 @@ const Hub = {
     </svg>
     <div><span><h2>Sintonia</h2><span>${Sintonia.sobra()} cartas inéditas</span></span><b>${Sintonia.emAndamento() ? "Continuar" : "Jogar"}</b></div>
   </button>
+  <button class="jogo etop" data-a="et" aria-label="Jogar É Top!?">
+    <svg viewBox="0 0 600 380" aria-hidden="true">
+      <rect width="600" height="380" fill="#232b5c"/>
+      <path d="M0 270Q160 210 320 268T600 246V380H0z" fill="#161c42"/>
+      <g transform="rotate(-5 200 210)"><rect x="52" y="60" width="270" height="286" rx="20" fill="#0e1230" transform="translate(10 12)"/><rect x="52" y="60" width="270" height="286" rx="20" fill="#fff"/>
+        ${["#ffc629", "#ff8a3d", "#e23d28", "#c22a72", "#7b3fc4"].map((c, i) => `<circle cx="88" cy="${98 + i * 52}" r="19" fill="${c}"/><text x="88" y="${105 + i * 52}" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="21" fill="${i > 1 ? "#fff" : "#1f1a2e"}">${i + 1}</text><rect x="120" y="${86 + i * 52}" width="${[168, 132, 150, 104, 124][i]}" height="24" rx="12" fill="#d9d3e6"/>`).join("")}</g>
+      <g transform="translate(446 176)"><path d="M-100 62L-118-66l62 46L0-92l56 72 62-46L100 62z" fill="#a87a00" transform="translate(7 10)"/><path d="M-100 62L-118-66l62 46L0-92l56 72 62-46L100 62z" fill="#ffc629"/><rect x="-100" y="72" width="200" height="30" rx="9" fill="#ffc629"/>
+        <circle cx="-118" cy="-72" r="14" fill="#ff8a3d"/><circle cx="0" cy="-100" r="16" fill="#ff8a3d"/><circle cx="118" cy="-72" r="14" fill="#ff8a3d"/>
+        <text x="0" y="46" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="76" fill="#1f1a2e">!?</text></g>
+    </svg>
+    <div><span><h2>É Top!?</h2><span>${ETop.sobra()} cartas inéditas</span></span><b>${ETop.emAndamento() ? "Continuar" : "Jogar"}</b></div>
+  </button>
 </main>`,
-      acoes: { ia: () => ir("ia"), pf: () => ir("pf"), np: () => ir("np"), sf: () => ir("sf"), cn: () => ir("cn"), st: () => ir("st"), instalar: Instalar.pedir },
+      acoes: { ia: () => ir("ia"), pf: () => ir("pf"), np: () => ir("np"), sf: () => ir("sf"), cn: () => ir("cn"), st: () => ir("st"), et: () => ir("et"), instalar: Instalar.pedir },
     });
   },
 };

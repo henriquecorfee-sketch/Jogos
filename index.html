@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Corfe's Games</title>
-<meta name="claude:search" content="Corfe's Games: hub de jogos de festa para jogar em família no celular, em português. Tem o Perfil (adivinhar pessoa, lugar, coisa, ano ou digital por 20 dicas, com mediador e fichas), o Não Pode (explicar a palavra sem dizer as 5 proibidas, estilo Tabu, com fiscal e cronômetro), o Segue o Fluxo (perguntas para responder no papel igual à maioria, com contagem de peixes), o Codenames (tabuleiro de 25 palavras, espiões mestres e chave secreta por código), o Sintonia (roleta com alvo escondido, dica entre dois opostos e ponteiro) e o Imagem & Ação (desenho e mímica, estilo Pictionary): monte os times, sorteie a palavra, use o cronômetro, pule palavras e passe a vez. O baralho lembra as cartas que já saíram. Quem acerta rola um dado 3D e anda no tabuleiro até o fim. Outro dado sorteia a categoria da palavra. Visual amarelo com ilustração de lápis e papel.">
+<meta name="claude:search" content="Corfe's Games: hub de jogos de festa para jogar em família no celular, em português. Tem o Perfil (adivinhar pessoa, lugar, coisa, ano ou digital por 20 dicas, com mediador e fichas), o Não Pode (explicar a palavra sem dizer as 5 proibidas, estilo Tabu, com fiscal e cronômetro), o Segue o Fluxo (perguntas para responder no papel igual à maioria, com contagem de peixes), o Codenames (tabuleiro de 25 palavras, espiões mestres e chave secreta por código), o Sintonia (roleta com alvo escondido, dica entre dois opostos e ponteiro), o É Top!? (dizer o que está no Top 10 e contestar quem errou) e o Imagem & Ação (desenho e mímica, estilo Pictionary): monte os times, sorteie a palavra, use o cronômetro, pule palavras e passe a vez. O baralho lembra as cartas que já saíram. Quem acerta rola um dado 3D e anda no tabuleiro até o fim. Outro dado sorteia a categoria da palavra. Visual amarelo com ilustração de lápis e papel.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Jogos de festa para jogar em família no celular.">
 <meta name="theme-color" content="#ffc629">
@@ -39,7 +39,7 @@ button{cursor:pointer;border:0;min-height:44px;border-radius:14px;touch-action:m
 .jogo svg{display:block;width:100%;height:auto}
 .jogo div{padding:16px 20px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .jogo h2{font-size:32px}.jogo b{background:#fff;color:var(--tinta);border-radius:12px;padding:10px 18px;font:400 20px "Lilita One",sans-serif}
-.jogo.perfil{background:var(--azul)}.jogo.naopode{background:#12805c}.jogo.fluxo{background:#08708a}.jogo.codigo-s{background:#5d2f8f}.jogo.sinto{background:#c22a72}
+.jogo.perfil{background:var(--azul)}.jogo.naopode{background:#12805c}.jogo.fluxo{background:#08708a}.jogo.codigo-s{background:#5d2f8f}.jogo.sinto{background:#c22a72}.jogo.etop{background:#232b5c}
 .instala{grid-template-columns:56px minmax(0,1fr);align-items:center}.instala img{border-radius:13px;display:block}.instala .go{grid-column:1/-1}
 /* tabuleiro */
 .mapa{background:#fff;color:var(--tinta);border-radius:22px;padding:10px 8px}
@@ -139,6 +139,18 @@ main.cn{gap:12px;padding-left:max(10px,env(safe-area-inset-left,0px));padding-ri
 .pontas strong+strong{background:var(--tinta);color:#fff}.pontas i{display:block;font:800 20px/1 Nunito,sans-serif}
 .ajuste{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}.ajuste .sec{min-height:48px;padding:6px}.lados [aria-pressed=true]{background:var(--sol);box-shadow:inset 0 0 0 4px var(--tinta)}
 .duelo.um{grid-template-columns:1fr}.pistona.centra{justify-content:center;text-align:center}
+/* é top */
+.etj{display:grid;grid-template-columns:26px minmax(0,1fr) 44px;gap:10px;align-items:center}.etj b{text-align:center}.etj input{width:100%;min-height:48px;border:2px solid #d9d5e2;border-radius:12px;padding:8px 12px;background:#fff}.etj .x:disabled{opacity:.4}
+.ops button:disabled{opacity:.45}
+.go.amar{background:var(--sol);color:var(--tinta)}
+.ett{background:var(--sol);color:var(--tinta);border-radius:18px;padding:12px 16px 15px;text-align:center}.ett span{font-weight:800;font-size:15px}.ett h2{font-size:clamp(23px,6.6vw,32px);line-height:1.12;overflow-wrap:break-word}
+.etg{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:7px}
+.etg button{display:flex;align-items:center;gap:8px;background:#fff;color:var(--tinta);min-height:52px;padding:5px 9px;text-align:left;font-weight:800;font-size:16px;line-height:1.12}
+.etg b,.etl b{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tinta);color:#fff;font:400 15px "Lilita One",Nunito,sans-serif}.etg span{overflow-wrap:anywhere}
+.etg small{display:block;font-weight:600;font-size:13px}.etg button:disabled{background:#c9cee6;cursor:default}
+.etq{display:grid;gap:10px}
+.etl{list-style:none;margin:0;padding:0;display:grid;gap:3px}.etl li{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:10px;font-weight:800;line-height:1.2}.etl small{margin-left:auto;font-size:14px;font-weight:600;text-align:right}.etl .dita{background:#ffe9a8}
+.etp{gap:6px;padding:14px 18px}.etp div{display:flex;justify-content:space-between;gap:12px;font-weight:800;font-size:18px}.etp span{overflow-wrap:anywhere}.etp b{font:400 21px "Lilita One",Nunito,sans-serif}
 dialog{border:0;border-radius:24px;padding:24px;max-width:min(400px,calc(100vw - 36px));color:var(--tinta);background:#fff}
 dialog::backdrop{background:#1f1a2ecc}dialog form{display:grid;gap:16px}dialog .sec{background:#f0edf5}
 @media(prefers-reduced-motion:no-preference){.peao{transition:transform .24s ease-out}.dado{transition:transform 1.3s cubic-bezier(.2,.7,.25,1)}
@@ -148,6 +160,7 @@ dialog::backdrop{background:#1f1a2ecc}dialog form{display:grid;gap:16px}dialog .
 .agua{transition:transform .25s linear}button:active{transform:scale(.97)}}
 @media(max-height:640px){.turno main{gap:10px}.turno .go,.turno .sec{min-height:50px;padding:8px 12px}.num.npt{font-size:42px}.npc li{padding:5px 0;font-size:19px}.npc .palavra{padding:12px}.carta{min-height:150px}.num{font-size:84px}}
 @media(max-height:680px){.turno main.cn:has(.sint){gap:8px;padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:calc(10px + env(safe-area-inset-bottom,0px))}.sint{gap:6px}.sint svg{width:min(100%,calc(27vh*1.527))}.pontas strong{font-size:17px;padding:7px 8px}.pontas i{display:inline;font-size:16px;margin-right:5px}.sint~.fim{gap:8px}main.cn:has(.sint) .pistona strong{font-size:20px}main.cn:has(.sint) .recado{font-size:15px;line-height:1.3}.resultado h1{font-size:28px}}
+@media(max-height:760px){main.cn:has(.etg){gap:8px;padding-top:calc(4px + env(safe-area-inset-top,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}main.cn:has(.etg) .ett{padding:7px 12px 9px}main.cn:has(.etg) .ett h2{font-size:21px}main.cn:has(.etg) .ett span{font-size:13px}.etg{gap:5px}.etg button{min-height:46px;font-size:15px}main.cn:has(.etg) .fim{gap:8px}main.cn:has(.etg) .go,main.cn:has(.etg) .sec{min-height:48px;padding:6px 10px}main.cn:has(.etg) .pistona strong{font-size:21px}main.cn:has(.etg) .recado{font-size:15px;line-height:1.3}}
 </style>
 </head>
 <body>
@@ -169,6 +182,8 @@ dialog::backdrop{background:#1f1a2ecc}dialog form{display:grid;gap:16px}dialog .
 <script src="jogos/codenames/jogo.js"></script>
 <script src="jogos/sintonia/cartas.js"></script>
 <script src="jogos/sintonia/jogo.js"></script>
+<script src="jogos/e-top/cartas.js"></script>
+<script src="jogos/e-top/jogo.js"></script>
 <script src="comum/instalar.js"></script>
 <script src="comum/hub.js"></script>
 </body>
