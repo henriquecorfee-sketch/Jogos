@@ -22,13 +22,22 @@ const Tabuleiro = (() => {
   }
   const mudar = (i, pos, n) => { const [x, y] = lugar(i, pos, n); return `translate(${x}px,${y}px)`; };
 
+  function casaTema(x, y, [a, b]) {
+    const letra = (t, dy, s) => `<text x="${x}" y="${y + dy}" text-anchor="middle" font-size="${s}" fill="${t.t}">${t.l}</text>`;
+    return `<polygon points="${hexa(x, y + 3, 24)}" fill="#1f1a2e" opacity=".22"/><polygon points="${hexa(x, y, 24)}" fill="${a.c}"/>
+      ${b ? `<polygon points="${hexa(x, y, 24).split(" ").slice(0, 4).join(" ")}" fill="${b.c}"/>` : ""}<polygon points="${hexa(x, y, 24)}" fill="none" stroke="#fff" stroke-width="2.500"/>
+      ${b ? letra(a, -4, 15) + letra(b, 15, 15) : letra(a, 8, 23)}`;
+  }
+
   // casas: quantas há entre o início e o fim. times: [{ cor, nome }]. pos: casa de cada time (0 = início).
   // marcas: números das casas especiais "?".
-  function desenhar(casas, times, pos, marcas = []) {
+  // temas: por casa, um ou dois { l: letra, c: cor, t: cor da letra }, no lugar do amarelo.
+  function desenhar(casas, times, pos, marcas = [], temas = null) {
     const n = casas + 2;
     const pts = Array.from({ length: n }, (_, i) => centro(i, n));
     const casa = ([x, y], i) => {
       const ponta = i === 0 ? "Início" : i === n - 1 ? "Fim" : "";
+      if (temas && !ponta) return casaTema(x, y, temas[i - 1]);
       return `<polygon points="${hexa(x, y + 3, 24)}" fill="#1f1a2e" opacity=".22"/>
         <polygon points="${hexa(x, y, 24)}" fill="${ponta ? "#1f1a2e" : marcas.includes(i) ? "#1f5fd0" : "#ffc629"}" stroke="#fff" stroke-width="2.500"/>
         ${ponta ? `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" fill="#fff">${ponta}</text>` : marcas.includes(i) ? `<text x="${x}" y="${y + 9}" text-anchor="middle" font-size="26" fill="#fff">?</text>` : `<polygon points="${hexa(x, y, 16)}" fill="#ffdb73"/>`}`;

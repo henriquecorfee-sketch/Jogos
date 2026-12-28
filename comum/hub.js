@@ -1,5 +1,5 @@
 // Tela inicial. Jogo novo: crie jogos/<nome>/jogo.js com as mesmas funções do Perfil, ponha em JOGOS e desenhe o cartão.
-const JOGOS = { ia: ImagemAcao, pf: Perfil, np: NaoPode, sf: SegueOFluxo, cn: Codenames, st: Sintonia, et: ETop };
+const JOGOS = { ia: ImagemAcao, pf: Perfil, np: NaoPode, sf: SegueOFluxo, cn: Codenames, st: Sintonia, et: ETop, qt: Quest };
 const ir = (k) => { Base.gravar("aberto", k); JOGOS[k].abrir(); };
 const Hub = {
   abrir() {
@@ -111,8 +111,18 @@ const Hub = {
     </svg>
     <div><span><h2>É Top!?</h2><span>${ETop.sobra()} cartas inéditas</span></span><b>${ETop.emAndamento() ? "Continuar" : "Jogar"}</b></div>
   </button>
+  <button class="jogo quest" data-a="qt" aria-label="Jogar Quest">
+    <svg viewBox="0 0 600 380" aria-hidden="true">
+      <rect width="600" height="380" fill="#a8480c"/>
+      <path d="M0 268Q160 214 320 270T600 250V380H0z" fill="#7a3206"/>
+      <g stroke="#fff" stroke-width="6">${["#7b3fc4", "#d93622", "#80631a", "#1b78b8", "#ffb01f", "#23803a"].map((c, i) => { const a = (i * Math.PI) / 3, b = ((i + 1) * Math.PI) / 3, p = (g) => `${(214 + 138 * Math.cos(g)).toFixed(1)} ${(190 + 138 * Math.sin(g)).toFixed(1)}`; return `<path d="M214 190L${p(a)}A138 138 0 0 1 ${p(b)}z" fill="${c}"/>`; }).join("")}</g>
+      <circle cx="214" cy="190" r="70" fill="#fff"/><text x="214" y="226" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="104" fill="#1f1a2e">?</text>
+      ${[[446, 108, 3, -8], [506, 200, 5, 9], [420, 262, 1, -5]].map(([x, y, n, g]) => `<g transform="rotate(${g} ${x} ${y})"><circle cx="${x + 5}" cy="${y + 9}" r="50" fill="#4f1f02"/><circle cx="${x}" cy="${y}" r="50" fill="#ffc629"/><circle cx="${x}" cy="${y}" r="39" fill="none" stroke="#a87a00" stroke-width="4"/><text x="${x}" y="${y + 19}" text-anchor="middle" font-family="Lilita One, sans-serif" font-size="54" fill="#1f1a2e">${n}</text></g>`).join("")}
+    </svg>
+    <div><span><h2>Quest</h2><span>${Quest.sobra()} perguntas inéditas</span></span><b>${Quest.emAndamento() ? "Continuar" : "Jogar"}</b></div>
+  </button>
 </main>`,
-      acoes: { ia: () => ir("ia"), pf: () => ir("pf"), np: () => ir("np"), sf: () => ir("sf"), cn: () => ir("cn"), st: () => ir("st"), et: () => ir("et"), instalar: Instalar.pedir },
+      acoes: { ia: () => ir("ia"), pf: () => ir("pf"), np: () => ir("np"), sf: () => ir("sf"), cn: () => ir("cn"), st: () => ir("st"), et: () => ir("et"), qt: () => ir("qt"), instalar: Instalar.pedir },
     });
   },
 };
