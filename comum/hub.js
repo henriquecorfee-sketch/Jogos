@@ -1,5 +1,5 @@
 // Tela inicial. Jogo novo: crie jogos/<nome>/jogo.js com as mesmas funções do Perfil, ponha em JOGOS e desenhe o cartão.
-const JOGOS = { ia: ImagemAcao, pf: Perfil, np: NaoPode, sf: SegueOFluxo, cn: Codenames, st: Sintonia, et: ETop, qt: Quest };
+const JOGOS = { ia: ImagemAcao, pf: Perfil, np: NaoPode, sf: SegueOFluxo, cn: Codenames, st: Sintonia, et: ETop, qt: Quest, im: Impostor };
 const ir = (k) => { Base.gravar("aberto", k); JOGOS[k].abrir(); };
 const Hub = {
   abrir() {
@@ -121,8 +121,20 @@ const Hub = {
     </svg>
     <div><span><h2>Quest</h2><span>${Quest.sobra()} perguntas inéditas</span></span><b>${Quest.emAndamento() ? "Continuar" : "Jogar"}</b></div>
   </button>
+  <button class="jogo impostor" data-a="im" aria-label="Jogar Impostor">
+    <svg viewBox="0 0 600 380" aria-hidden="true">
+      <rect width="600" height="380" fill="#3a1d63"/>
+      <path d="M0 292Q170 240 330 288T600 268V380H0z" fill="#26103f"/>
+      <g fill="#8d6bc0"><circle cx="112" cy="188" r="50"/><path d="M34 380q0-122 78-122t78 122z"/><circle cx="488" cy="188" r="50"/><path d="M410 380q0-122 78-122t78 122z"/></g>
+      <path d="M186 380q0-150 114-150t114 150z" fill="#ffc629"/><circle cx="300" cy="160" r="72" fill="#ffe2b8"/>
+      <path d="M222 136q78-26 156 0 4 48-38 50-28 0-40-22-12 22-40 22-42-2-38-50z" fill="#1f1a2e"/><ellipse cx="266" cy="154" rx="17" ry="11" fill="#fff"/><ellipse cx="334" cy="154" rx="17" ry="11" fill="#fff"/><circle cx="272" cy="154" r="7" fill="#1f1a2e"/><circle cx="340" cy="154" r="7" fill="#1f1a2e"/>
+      <path d="M276 204q28 16 52-6" fill="none" stroke="#1f1a2e" stroke-width="7" stroke-linecap="round"/>
+      <path d="M212 104q88-34 176 0l-14-12q-10-66-74-66t-74 66z" fill="#e23d28"/><path d="M226 92q74-28 148 0" fill="none" stroke="#1f1a2e" stroke-width="14"/>
+    </svg>
+    <div><span><h2>Impostor</h2><span>${Impostor.sobra()} palavras e perguntas inéditas</span></span><b>${Impostor.emAndamento() ? "Continuar" : "Jogar"}</b></div>
+  </button>
 </main>`,
-      acoes: { ia: () => ir("ia"), pf: () => ir("pf"), np: () => ir("np"), sf: () => ir("sf"), cn: () => ir("cn"), st: () => ir("st"), et: () => ir("et"), qt: () => ir("qt"), instalar: Instalar.pedir },
+      acoes: { ia: () => ir("ia"), pf: () => ir("pf"), np: () => ir("np"), sf: () => ir("sf"), cn: () => ir("cn"), st: () => ir("st"), et: () => ir("et"), qt: () => ir("qt"), im: () => ir("im"), instalar: Instalar.pedir },
     });
   },
 };
