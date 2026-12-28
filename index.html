@@ -195,5 +195,21 @@ dialog::backdrop{background:#1f1a2ecc}dialog form{display:grid;gap:16px}dialog .
 <script src="jogos/quest/jogo.js"></script>
 <script src="comum/instalar.js"></script>
 <script src="comum/hub.js"></script>
+<script>
+// Tela vazia quer dizer arquivos de versões diferentes misturados: baixa tudo de novo e reabre, uma vez só.
+(async () => {
+  if (window.claude || document.querySelector("#app").children.length) { try { sessionStorage.removeItem("conserto"); } catch {} return; }
+  try {
+    if (sessionStorage.getItem("conserto")) return;
+    const novo = async (u) => { const r = await fetch(u, { cache: "reload" }); if (!r.ok) throw 0; return r.text(); };
+    const pagina = await novo("./");
+    const arquivos = [...new DOMParser().parseFromString(pagina, "text/html").scripts].map((s) => s.getAttribute("src")).filter(Boolean);
+    await Promise.all(arquivos.map(novo));
+    for (const n of (await window.caches?.keys()) || []) if (n.startsWith("corfes-v-")) await caches.delete(n);
+    sessionStorage.setItem("conserto", "1");
+    location.reload();
+  } catch {}
+})();
+</script>
 </body>
 </html>
