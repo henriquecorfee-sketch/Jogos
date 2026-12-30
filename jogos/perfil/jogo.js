@@ -46,7 +46,7 @@ const Perfil = (() => {
   // Desfazer guarda um passo, para toque errado do mediador.
   function marcarVolta() { G.volta = null; G.volta = JSON.stringify(G); }
   function desfazer() { G = JSON.parse(G.volta); animar = false; salvar(); mostrar(); }
-  let animar = false, escondida = false;
+  let animar = false, escondida = true; // a resposta só aparece quando o mediador toca nela
 
   // ---------- preparo ----------
   function preparo() {
@@ -132,7 +132,7 @@ const Perfil = (() => {
   function abrirCarta(bonus) {
     const c = comprar();
     G.r = { id: c.id, resposta: c.r, cat: c.cat, itens: montar(c), abertas: [], atual: null, azuis: 5, azul: null, bonus, vez: bonus ?? seguinte(G.med), antes: null, fim: null };
-    G.fase = "carta"; escondida = false; salvar(); mostrar();
+    G.fase = "carta"; escondida = true; salvar(); mostrar();
   }
 
   function abrir(n) {
@@ -213,7 +213,7 @@ const Perfil = (() => {
     }
     const lidas = r.abertas.filter((n) => n !== r.atual && r.itens[n - 1].t === "dica").reverse();
     casca("pf-carta", r.vez, `
-      <button class="resposta" data-a="esconder" aria-label="Mostrar ou esconder a resposta"><span class="cat">${ehBonus ? "Bônus: " : ""}${CATS[r.cat]}</span><strong>${escondida ? "Toque para ver a resposta" : esc(r.resposta)}</strong></button>
+      <button class="resposta" data-a="esconder"><span class="cat">${ehBonus ? "Bônus: " : ""}${CATS[r.cat]}</span>${escondida ? `<span><strong>Resposta escondida</strong><small>Toque para ver</small></span>` : `<span><strong>${esc(r.resposta)}</strong><small>Toque para esconder</small></span>`}</button>
       ${meio}
       <div class="fim">${fim}</div>
       ${lidas.length ? `<section class="bloco lidas"><h3>Dicas já lidas</h3>${lidas.map((n) => `<div class="res"><span class="ficha">${n}</span><span>${esc(r.itens[n - 1].x)}</span></div>`).join("")}</section>` : ""}`,
